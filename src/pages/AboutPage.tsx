@@ -3,15 +3,22 @@ import { Link } from 'react-router-dom';
 import { SectionHeading } from '../components/common/SectionHeading';
 import { WhatsAppIcon } from '../components/common/WhatsAppIcon';
 import { PageBanner } from '../components/layout/PageBanner';
-import { useDocumentMeta } from '../hooks/useDocumentMeta';
+import { useSEO } from '../hooks/useSEO';
 import { schoolRepository } from '../services/schoolRepository';
 import { buildWhatsAppUrl, WHATSAPP_MESSAGES } from '../utils/whatsapp';
 
 export function AboutPage() {
-  useDocumentMeta({
-    title: 'About Us',
+  useSEO({
+    title: 'About Beccan School',
     description:
-      'Learn about Beccan School in Dodowa, Ghana—our motto, vision, mission, core values, and school anthem.',
+      'Learn about Beccan School in Dodowa, Ghana — our motto, vision, mission, core values, and school anthem. A community committed to excellence, discipline, and purposeful growth.',
+    path: '/about',
+    image: '/media/hero/hero-celebration-2023.jpg',
+    type: 'website',
+    breadcrumbs: [
+      { name: 'Home', url: '/' },
+      { name: 'About Us', url: '/about' },
+    ],
   });
 
   const profile = schoolRepository.getProfile();
@@ -27,7 +34,7 @@ export function AboutPage() {
       />
 
       {/* Introduction & Community Context */}
-      <section className="py-16 sm:py-20 bg-[#FBF9F5]">
+      <section className="py-16 sm:py-20 bg-[#FAF9FC]">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
             <div className="lg:col-span-7 space-y-5">
@@ -35,7 +42,7 @@ export function AboutPage() {
                 kicker="Who We Are"
                 title="More than classroom instruction."
               />
-              <div className="space-y-4 text-base text-[#333D4D] leading-[1.75]">
+              <div className="space-y-4 text-base text-[#4A4052] leading-[1.75]">
                 {profile.welcomeParagraphs.map((para) => (
                   <p key={para}>{para}</p>
                 ))}
@@ -43,26 +50,26 @@ export function AboutPage() {
             </div>
 
             <div className="lg:col-span-5 space-y-6">
-              <div className="p-7 bg-[#FFFFFF] border border-[#E6DFD3]">
-                <p className="text-xs uppercase tracking-[0.16em] text-[#8D6A26] font-medium mb-2">
+              <div className="p-7 bg-[#FFFFFF] border border-[#E8E0F0]">
+                <p className="text-xs uppercase tracking-[0.16em] text-[#54247F] font-medium mb-2">
                   Our Campus & Community
                 </p>
-                <h3 className="font-serif text-2xl font-semibold text-[#0F213E] mb-3">
+                <h3 className="font-serif text-2xl font-semibold text-[#30203F] mb-3">
                   Dodowa, Shai-Osudoku District
                 </h3>
-                <p className="text-sm text-[#333D4D] leading-relaxed">
+                <p className="text-sm text-[#4A4052] leading-relaxed">
                   {profile.historyNote}
                 </p>
               </div>
 
-              <div className="p-7 bg-[#F4EFE6] border border-[#E6DFD3]">
-                <p className="text-xs uppercase tracking-[0.16em] text-[#8D6A26] font-medium mb-2">
+              <div className="p-7 bg-[#F3F0F6] border border-[#E8E0F0]">
+                <p className="text-xs uppercase tracking-[0.16em] text-[#54247F] font-medium mb-2">
                   School Motto
                 </p>
-                <p className="font-serif text-2xl font-semibold text-[#0F213E]">
+                <p className="font-serif text-2xl font-semibold text-[#30203F]">
                   {profile.motto}
                 </p>
-                <p className="mt-2 text-sm text-[#4A5568]">
+                <p className="mt-2 text-sm text-[#7A7082]">
                   Three pillars guiding daily student conduct, teaching
                   standards, and school culture.
                 </p>
@@ -73,29 +80,29 @@ export function AboutPage() {
       </section>
 
       {/* Vision & Mission */}
-      <section className="py-16 sm:py-20 bg-[#FFFFFF] border-y border-[#E6DFD3]">
+      <section className="py-16 sm:py-20 bg-[#FFFFFF] border-y border-[#E8E0F0]">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div className="p-8 bg-[#FBF9F5] border border-[#E6DFD3]">
-              <p className="text-xs uppercase tracking-[0.16em] text-[#8D6A26] font-medium mb-2">
+            <div className="p-8 bg-[#FAF9FC] border border-[#E8E0F0]">
+              <p className="text-xs uppercase tracking-[0.16em] text-[#54247F] font-medium mb-2">
                 Our Vision
               </p>
-              <h2 className="font-serif text-3xl font-semibold text-[#0F213E] mb-4">
+              <h2 className="font-serif text-3xl font-semibold text-[#30203F] mb-4">
                 Future-ready ethical leaders.
               </h2>
-              <p className="text-base text-[#333D4D] leading-relaxed">
+              <p className="text-base text-[#4A4052] leading-relaxed">
                 {profile.vision}
               </p>
             </div>
 
-            <div className="p-8 bg-[#FBF9F5] border border-[#E6DFD3]">
-              <p className="text-xs uppercase tracking-[0.16em] text-[#8D6A26] font-medium mb-2">
+            <div className="p-8 bg-[#FAF9FC] border border-[#E8E0F0]">
+              <p className="text-xs uppercase tracking-[0.16em] text-[#54247F] font-medium mb-2">
                 Our Mission
               </p>
-              <h2 className="font-serif text-3xl font-semibold text-[#0F213E] mb-4">
+              <h2 className="font-serif text-3xl font-semibold text-[#30203F] mb-4">
                 Transformative basic education.
               </h2>
-              <p className="text-base text-[#333D4D] leading-relaxed">
+              <p className="text-base text-[#4A4052] leading-relaxed">
                 {profile.mission}
               </p>
             </div>
@@ -104,7 +111,7 @@ export function AboutPage() {
       </section>
 
       {/* Core Values */}
-      <section className="py-16 sm:py-20 bg-[#FBF9F5]">
+      <section className="py-16 sm:py-20 bg-[#FAF9FC]">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
             kicker="Core Values"
@@ -116,15 +123,15 @@ export function AboutPage() {
             {profile.coreValues.map((value, idx) => (
               <div
                 key={value.id}
-                className="p-6 bg-[#FFFFFF] border border-[#E6DFD3]"
+                className="p-6 bg-[#FFFFFF] border border-[#E8E0F0]"
               >
-                <p className="text-xs uppercase tracking-[0.16em] text-[#8D6A26] font-medium tabular-nums mb-2">
+                <p className="text-xs uppercase tracking-[0.16em] text-[#54247F] font-medium tabular-nums mb-2">
                   0{idx + 1}
                 </p>
-                <h3 className="font-serif text-2xl font-semibold text-[#0F213E]">
+                <h3 className="font-serif text-2xl font-semibold text-[#30203F]">
                   {value.title}
                 </h3>
-                <p className="mt-3 text-sm text-[#333D4D] leading-relaxed">
+                <p className="mt-3 text-sm text-[#4A4052] leading-relaxed">
                   {value.summary}
                 </p>
               </div>
@@ -134,18 +141,18 @@ export function AboutPage() {
       </section>
 
       {/* School Anthem */}
-      <section className="py-16 sm:py-20 bg-[#0F213E] text-[#FBF9F5]">
+      <section className="py-16 sm:py-20 bg-[#30203F] text-[#FAF9FC]">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto text-center space-y-6">
-            <p className="text-xs uppercase tracking-[0.2em] text-[#D4B46E] font-medium">
+            <p className="text-xs uppercase tracking-[0.2em] text-[#E9B83F] font-medium">
               School Heritage
             </p>
             <h2 className="font-serif text-3xl sm:text-4xl font-semibold">
               {profile.anthem.title}
             </h2>
 
-            <div className="py-8 px-6 sm:px-12 bg-[#172E54] border border-[#254375]">
-              <blockquote className="font-serif italic text-2xl sm:text-3xl leading-relaxed text-[#FBF9F5] space-y-2">
+            <div className="py-8 px-6 sm:px-12 bg-[#40284F] border border-[#553866]">
+              <blockquote className="font-serif italic text-2xl sm:text-3xl leading-relaxed text-[#FAF9FC] space-y-2">
                 {profile.anthem.stanza.map((line) => (
                   <p key={line}>{line}</p>
                 ))}
@@ -156,17 +163,17 @@ export function AboutPage() {
       </section>
 
       {/* Connect with Beccan School */}
-      <section className="py-16 sm:py-20 bg-[#F4EFE6] border-t border-[#E6DFD3]">
+      <section className="py-16 sm:py-20 bg-[#F3F0F6] border-t border-[#E8E0F0]">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="p-8 sm:p-10 bg-[#FFFFFF] border border-[#E6DFD3] flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div className="p-8 sm:p-10 bg-[#FFFFFF] border border-[#E8E0F0] flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div className="space-y-2 max-w-xl">
-              <p className="text-xs uppercase tracking-[0.16em] text-[#8D6A26] font-medium">
+              <p className="text-xs uppercase tracking-[0.16em] text-[#54247F] font-medium">
                 Parent & Family Enquiries
               </p>
-              <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#0F213E]">
+              <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#30203F]">
                 Connect with Beccan School in Dodowa.
               </h2>
-              <p className="text-sm sm:text-base text-[#4A5568]">
+              <p className="text-sm sm:text-base text-[#7A7082]">
                 Have questions about joining our school community or arranging a
                 campus visit? Reach us directly on WhatsApp or explore admissions.
               </p>
@@ -176,14 +183,14 @@ export function AboutPage() {
                 href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="min-h-[44px] inline-flex items-center gap-2 px-5 py-3 bg-[#15803D] text-[#FFFFFF] text-sm font-semibold hover:bg-[#166534] transition-colors whitespace-nowrap"
+                className="min-h-[44px] inline-flex items-center gap-2 px-5 py-3 bg-[#168C83] text-[#FFFFFF] text-sm font-semibold hover:bg-[#1DB5A9] transition-colors whitespace-nowrap"
               >
                 <WhatsAppIcon className="w-4 h-4 shrink-0" />
                 <span>Chat on WhatsApp</span>
               </a>
               <Link
                 to="/admissions"
-                className="min-h-[44px] inline-flex items-center gap-2 px-5 py-3 bg-[#0F213E] text-[#FBF9F5] text-sm font-medium hover:bg-[#172E54] transition-colors whitespace-nowrap"
+                className="min-h-[44px] inline-flex items-center gap-2 px-5 py-3 bg-[#54247F] text-[#FFFFFF] text-sm font-medium hover:bg-[#6B3AA0] transition-colors whitespace-nowrap"
               >
                 <span>Admissions</span>
                 <ArrowRight className="w-4 h-4" />

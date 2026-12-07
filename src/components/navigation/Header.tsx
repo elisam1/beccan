@@ -23,20 +23,20 @@ export function Header() {
     <>
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-[#0F213E] focus:text-[#FBF9F5] focus:px-4 focus:py-2 focus:text-sm focus:font-medium"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-[#30203F] focus:text-[#FFFFFF] focus:px-4 focus:py-2 focus:text-sm focus:font-medium"
       >
         Skip to main content
       </a>
 
-      <header className="sticky top-0 z-40 bg-[#FBF9F5]/95 backdrop-blur-sm border-b border-[#E6DFD3]">
+      <header className="sticky top-0 z-40 bg-[#FFFFFF]/95 backdrop-blur-sm border-b border-[#E8E0F0]">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 h-16 lg:h-20 flex items-center justify-between gap-6">
           {/* Zone 1: Clean typographic BECCAN SCHOOL wordmark */}
           <Link
             to="/"
-            className="inline-flex items-center whitespace-nowrap shrink-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B58E43]"
+            className="inline-flex items-center whitespace-nowrap shrink-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B83F]"
             aria-label="Beccan School home"
           >
-            <SchoolWordmark variant="navy" size="md" />
+            <SchoolWordmark variant="purple" size="md" />
           </Link>
 
           {/* Zone 2: Single-line navigation links */}
@@ -51,8 +51,8 @@ export function Header() {
                 className={({ isActive }) =>
                   `relative py-1 text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 ${
                     isActive
-                      ? 'text-[#0F213E] after:absolute after:left-0 after:right-0 after:-bottom-0.5 after:h-[2px] after:bg-[#B58E43]'
-                      : 'text-[#333D4D] hover:text-[#0F213E]'
+                      ? 'text-[#54247F] after:absolute after:left-0 after:right-0 after:-bottom-0.5 after:h-[2px] after:bg-[#E9B83F]'
+                      : 'text-[#4A4052] hover:text-[#54247F]'
                   }`
                 }
               >
@@ -67,7 +67,7 @@ export function Header() {
               href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden md:inline-flex items-center justify-center gap-2 px-4 py-2.5 border border-[#15803D] text-[#15803D] bg-[#FFFFFF] hover:bg-[#15803D] hover:text-[#FFFFFF] text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0"
+              className="hidden md:inline-flex items-center justify-center gap-2 px-4 py-2.5 border border-[#168C83] text-[#168C83] bg-[#FFFFFF] hover:bg-[#168C83] hover:text-[#FFFFFF] text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0"
               aria-label="Chat with Beccan School on WhatsApp"
             >
               <WhatsAppIcon className="w-4 h-4 shrink-0" />
@@ -76,7 +76,7 @@ export function Header() {
 
             <Link
               to="/admissions"
-              className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 bg-[#0F213E] text-[#FBF9F5] text-sm font-medium tracking-wide hover:bg-[#172E54] transition-colors duration-150 whitespace-nowrap shrink-0"
+              className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 bg-[#54247F] text-[#FFFFFF] text-sm font-medium tracking-wide hover:bg-[#6B3AA0] transition-colors duration-150 whitespace-nowrap shrink-0"
             >
               Admissions
             </Link>
@@ -84,7 +84,7 @@ export function Header() {
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
-              className="lg:hidden min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-[#0F213E] border border-[#E6DFD3] bg-[#FFFFFF] hover:bg-[#F4EFE6] transition-colors cursor-pointer"
+              className="lg:hidden min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-[#54247F] border border-[#E8E0F0] bg-[#FFFFFF] hover:bg-[#FAF9FC] transition-colors cursor-pointer"
               aria-label="Open navigation menu"
               aria-expanded={mobileOpen}
             >

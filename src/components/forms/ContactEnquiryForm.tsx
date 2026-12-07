@@ -70,17 +70,17 @@ export function ContactEnquiryForm() {
     const { data, whatsappUrl } = submitted;
     return (
       <div
-        className="bg-[#FFFFFF] border border-[#E6DFD3] p-6 sm:p-8 space-y-5"
+        className="bg-[#FFFFFF] border border-[#E8E0F0] p-6 sm:p-8 space-y-5"
         role="status"
         aria-live="polite"
       >
         <div className="flex items-start gap-3">
-          <CheckCircle2 className="w-6 h-6 text-[#15803D] shrink-0 mt-0.5" />
+          <CheckCircle2 className="w-6 h-6 text-[#168C83] shrink-0 mt-0.5" />
           <div>
-            <h3 className="font-serif text-2xl font-semibold text-[#0F213E]">
+            <h3 className="font-serif text-2xl font-semibold text-[#30203F]">
               WhatsApp Prepared — Please Press Send to Complete
             </h3>
-            <p className="mt-1.5 text-sm text-[#333D4D] leading-relaxed">
+            <p className="mt-1.5 text-sm text-[#4A4052] leading-relaxed">
               Thank you, {data.fullName}. Your enquiry has been prepared for
               Beccan School on WhatsApp ({profile.contact.whatsappDisplay}).
               Please review the message in WhatsApp and press{' '}
@@ -89,12 +89,12 @@ export function ContactEnquiryForm() {
           </div>
         </div>
 
-        <div className="pt-4 border-t border-[#E6DFD3] flex flex-wrap gap-3">
+        <div className="pt-4 border-t border-[#E8E0F0] flex flex-wrap gap-3">
           <a
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#15803D] text-[#FFFFFF] text-sm font-semibold hover:bg-[#166534] transition-colors"
+            className="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#168C83] text-[#FFFFFF] text-sm font-semibold hover:bg-[#1DB5A9] transition-colors"
           >
             <WhatsAppIcon className="w-4 h-4 shrink-0" />
             <span>Open WhatsApp Again</span>
@@ -105,7 +105,7 @@ export function ContactEnquiryForm() {
               setForm(initialContactState);
               setSubmitted(null);
             }}
-            className="min-h-[44px] inline-flex items-center justify-center px-5 py-2.5 border border-[#D4C8B4] bg-[#FBF9F5] text-sm font-medium text-[#0F213E] hover:border-[#0F213E] transition-colors cursor-pointer"
+            className="min-h-[44px] inline-flex items-center justify-center px-5 py-2.5 border border-[#D4C8E0] bg-[#FAF9FC] text-sm font-medium text-[#30203F] hover:border-[#30203F] transition-colors cursor-pointer"
           >
             Write Another Message
           </button>
@@ -118,15 +118,15 @@ export function ContactEnquiryForm() {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="bg-[#FFFFFF] border border-[#E6DFD3] p-6 sm:p-8 space-y-5"
+      className="bg-[#FFFFFF] border border-[#E8E0F0] p-6 sm:p-8 space-y-5"
     >
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div>
           <label
             htmlFor="contact-name"
-            className="block text-sm font-medium text-[#0F213E] mb-1.5"
+            className="block text-sm font-medium text-[#30203F] mb-1.5"
           >
-            Full Name <span className="text-[#8D6A26]">*</span>
+            Full Name <span className="text-[#54247F]">*</span>
           </label>
           <input
             id="contact-name"
@@ -134,11 +134,11 @@ export function ContactEnquiryForm() {
             value={form.fullName}
             onChange={(e) => setForm({ ...form, fullName: e.target.value })}
             aria-invalid={Boolean(errors.fullName)}
-            className="w-full min-h-[44px] px-3.5 py-2.5 bg-[#FBF9F5] border border-[#D4C8B4] text-sm text-[#141B29] focus:border-[#0F213E] focus:outline-none"
+            className="w-full min-h-[44px] px-3.5 py-2.5 bg-[#FAF9FC] border border-[#D4C8E0] text-sm text-[#30203F] focus:border-[#54247F] focus:outline-none"
             placeholder="Your full name"
           />
           {errors.fullName && (
-            <p className="mt-1.5 flex items-center gap-1.5 text-xs text-[#9A3412]">
+            <p className="mt-1.5 flex items-center gap-1.5 text-xs text-[#A02040]">
               <AlertCircle className="w-3.5 h-3.5 shrink-0" />
               <span>{errors.fullName}</span>
             </p>
@@ -148,9 +148,9 @@ export function ContactEnquiryForm() {
         <div>
           <label
             htmlFor="contact-phone"
-            className="block text-sm font-medium text-[#0F213E] mb-1.5"
+            className="block text-sm font-medium text-[#30203F] mb-1.5"
           >
-            Telephone Number <span className="text-[#8D6A26]">*</span>
+            Telephone Number <span className="text-[#54247F]">*</span>
           </label>
           <input
             id="contact-phone"
@@ -158,11 +158,11 @@ export function ContactEnquiryForm() {
             value={form.phone}
             onChange={(e) => setForm({ ...form, phone: e.target.value })}
             aria-invalid={Boolean(errors.phone)}
-            className="w-full min-h-[44px] px-3.5 py-2.5 bg-[#FBF9F5] border border-[#D4C8B4] text-sm text-[#141B29] focus:border-[#0F213E] focus:outline-none tabular-nums"
+            className="w-full min-h-[44px] px-3.5 py-2.5 bg-[#FAF9FC] border border-[#D4C8E0] text-sm text-[#30203F] focus:border-[#54247F] focus:outline-none tabular-nums"
             placeholder="024-000-0000"
           />
           {errors.phone && (
-            <p className="mt-1.5 flex items-center gap-1.5 text-xs text-[#9A3412]">
+            <p className="mt-1.5 flex items-center gap-1.5 text-xs text-[#A02040]">
               <AlertCircle className="w-3.5 h-3.5 shrink-0" />
               <span>{errors.phone}</span>
             </p>
@@ -172,7 +172,7 @@ export function ContactEnquiryForm() {
         <div>
           <label
             htmlFor="contact-email"
-            className="block text-sm font-medium text-[#0F213E] mb-1.5"
+            className="block text-sm font-medium text-[#30203F] mb-1.5"
           >
             Email Address (Optional)
           </label>
@@ -182,11 +182,11 @@ export function ContactEnquiryForm() {
             value={form.email}
             onChange={(e) => setForm({ ...form, email: e.target.value })}
             aria-invalid={Boolean(errors.email)}
-            className="w-full min-h-[44px] px-3.5 py-2.5 bg-[#FBF9F5] border border-[#D4C8B4] text-sm text-[#141B29] focus:border-[#0F213E] focus:outline-none"
+            className="w-full min-h-[44px] px-3.5 py-2.5 bg-[#FAF9FC] border border-[#D4C8E0] text-sm text-[#30203F] focus:border-[#54247F] focus:outline-none"
             placeholder="you@example.com"
           />
           {errors.email && (
-            <p className="mt-1.5 flex items-center gap-1.5 text-xs text-[#9A3412]">
+            <p className="mt-1.5 flex items-center gap-1.5 text-xs text-[#A02040]">
               <AlertCircle className="w-3.5 h-3.5 shrink-0" />
               <span>{errors.email}</span>
             </p>
@@ -196,7 +196,7 @@ export function ContactEnquiryForm() {
         <div>
           <label
             htmlFor="contact-subject"
-            className="block text-sm font-medium text-[#0F213E] mb-1.5"
+            className="block text-sm font-medium text-[#30203F] mb-1.5"
           >
             Enquiry Topic
           </label>
@@ -204,7 +204,7 @@ export function ContactEnquiryForm() {
             id="contact-subject"
             value={form.subject}
             onChange={(e) => setForm({ ...form, subject: e.target.value })}
-            className="w-full min-h-[44px] px-3.5 py-2.5 bg-[#FBF9F5] border border-[#D4C8B4] text-sm text-[#141B29] focus:border-[#0F213E] focus:outline-none"
+            className="w-full min-h-[44px] px-3.5 py-2.5 bg-[#FAF9FC] border border-[#D4C8E0] text-sm text-[#30203F] focus:border-[#54247F] focus:outline-none"
           >
             <option value="General School Enquiry">General School Enquiry</option>
             <option value="Admissions & Campus Visit">
@@ -221,9 +221,9 @@ export function ContactEnquiryForm() {
         <div className="sm:col-span-2">
           <label
             htmlFor="contact-message"
-            className="block text-sm font-medium text-[#0F213E] mb-1.5"
+            className="block text-sm font-medium text-[#30203F] mb-1.5"
           >
-            Message <span className="text-[#8D6A26]">*</span>
+            Message <span className="text-[#54247F]">*</span>
           </label>
           <textarea
             id="contact-message"
@@ -231,11 +231,11 @@ export function ContactEnquiryForm() {
             value={form.message}
             onChange={(e) => setForm({ ...form, message: e.target.value })}
             aria-invalid={Boolean(errors.message)}
-            className="w-full px-3.5 py-2.5 bg-[#FBF9F5] border border-[#D4C8B4] text-sm text-[#141B29] focus:border-[#0F213E] focus:outline-none"
+            className="w-full px-3.5 py-2.5 bg-[#FAF9FC] border border-[#D4C8E0] text-sm text-[#30203F] focus:border-[#54247F] focus:outline-none"
             placeholder="How can Beccan School help your family?"
           />
           {errors.message && (
-            <p className="mt-1.5 flex items-center gap-1.5 text-xs text-[#9A3412]">
+            <p className="mt-1.5 flex items-center gap-1.5 text-xs text-[#A02040]">
               <AlertCircle className="w-3.5 h-3.5 shrink-0" />
               <span>{errors.message}</span>
             </p>
@@ -243,19 +243,19 @@ export function ContactEnquiryForm() {
         </div>
       </div>
 
-      <div className="pt-4 border-t border-[#E6DFD3] space-y-4">
-        <p className="text-xs sm:text-sm text-[#4A5568] leading-relaxed">
+      <div className="pt-4 border-t border-[#E8E0F0] space-y-4">
+        <p className="text-xs sm:text-sm text-[#7A7082] leading-relaxed">
           Your enquiry details will open in WhatsApp. Please review the message
           and press Send to submit your enquiry to the school.
         </p>
 
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <p className="text-xs text-[#5B6472]">
-            Fields marked with <span className="text-[#8D6A26]">*</span> are required.
+          <p className="text-xs text-[#7A7082]">
+            Fields marked with <span className="text-[#54247F]">*</span> are required.
           </p>
           <button
             type="submit"
-            className="min-h-[44px] inline-flex items-center justify-center gap-2 px-7 py-3 bg-[#15803D] text-[#FFFFFF] text-sm font-semibold tracking-wide hover:bg-[#166534] transition-colors cursor-pointer"
+            className="min-h-[44px] inline-flex items-center justify-center gap-2 px-7 py-3 bg-[#168C83] text-[#FFFFFF] text-sm font-semibold tracking-wide hover:bg-[#1DB5A9] transition-colors cursor-pointer"
           >
             <WhatsAppIcon className="w-4 h-4 shrink-0" />
             <span>Send Enquiry via WhatsApp</span>

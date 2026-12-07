@@ -77,16 +77,29 @@ export interface FacilityItem {
 
 export type GalleryCategory =
   | 'All'
-  | 'Campus & Grounds'
-  | 'Learning Spaces'
-  | 'Student Life & Events';
+  | 'Events & Celebrations'
+  | 'Student Life & Academics'
+  | 'Sports & Athletics'
+  | 'Facilities';
 
 export interface GalleryItem {
   id: string;
   title: string;
   category: Exclude<GalleryCategory, 'All'>;
-  caption: string;
+  caption?: string;
   dateLabel: string;
   imageUrl?: string;
   imageAlt?: string;
+  /** Base filename without extension for responsive images */
+  baseName?: string;
+  /** Directory path for responsive images */
+  imageDir?: string;
+  /** Whether to use responsive images */
+  responsive?: boolean;
+  /** Video URL for video items */
+  videoUrl?: string;
+  /** Video poster image */
+  videoPoster?: string;
+  /** Whether this item is a video */
+  isVideo?: boolean;
 }

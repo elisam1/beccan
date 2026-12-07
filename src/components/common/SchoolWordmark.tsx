@@ -1,16 +1,32 @@
 interface SchoolWordmarkProps {
-  variant?: 'navy' | 'light';
+  variant?: 'purple' | 'white' | 'gold' | 'plum';
   size?: 'sm' | 'md' | 'lg';
   className?: string;
 }
 
 export function SchoolWordmark({
-  variant = 'navy',
+  variant = 'purple',
   size = 'md',
   className = '',
 }: SchoolWordmarkProps) {
-  const textColor = variant === 'light' ? 'text-[#FBF9F5]' : 'text-[#0F213E]';
-  const accentColor = variant === 'light' ? 'bg-[#D4B46E]' : 'bg-[#B58E43]';
+  const textColor =
+    variant === 'white'
+      ? 'text-[#FFFFFF]'
+      : variant === 'gold'
+        ? 'text-[#E9B83F]'
+        : variant === 'plum'
+          ? 'text-[#30203F]'
+          : 'text-[#54247F]';
+
+  const accentColor =
+    variant === 'white'
+      ? 'bg-[#E9B83F]'
+      : variant === 'gold'
+        ? 'bg-[#30203F]'
+        : variant === 'plum'
+          ? 'bg-[#E9B83F]'
+          : 'bg-[#E9B83F]';
+
   const sizeClass =
     size === 'sm'
       ? 'text-base sm:text-lg'

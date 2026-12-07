@@ -16,9 +16,9 @@ export function SectionHeading({
   className = '',
 }: SectionHeadingProps) {
   const isCentered = align === 'center';
-  const kickerColor = theme === 'dark' ? 'text-[#D4B46E]' : 'text-[#8D6A26]';
-  const titleColor = theme === 'dark' ? 'text-[#FBF9F5]' : 'text-[#0F213E]';
-  const subtitleColor = theme === 'dark' ? 'text-[#D4DCE8]' : 'text-[#4A5568]';
+  const kickerColor = theme === 'dark' ? 'text-[#E9B83F]' : 'text-[#54247F]';
+  const titleColor = theme === 'dark' ? 'text-[#FAF9FC]' : 'text-[#30203F]';
+  const subtitleColor = theme === 'dark' ? 'text-[#C8C0D0]' : 'text-[#4A4052]';
 
   return (
     <div

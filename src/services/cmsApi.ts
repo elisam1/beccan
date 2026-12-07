@@ -18,6 +18,16 @@ import {
   SessionState,
 } from '../types/cms';
 
+import {
+  getStaticNewsArticles,
+  getStaticAnnouncements,
+  getStaticEvents,
+  getStaticNewsArticleBySlug,
+  hasStaticNewsContent,
+  hasStaticAnnouncementsContent,
+  hasStaticEventsContent,
+} from '../data/staticContent';
+
 const API_BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined) || '';
 
 let inMemoryCsrfToken = '';
@@ -276,9 +286,15 @@ export const cmsApi = {
     }),
 
   // News
-  listPublicNews: (category?: string) => {
-    const qs = category && category !== 'All' ? `?category=${encodeURIComponent(category)}` : '';
-    return requestJson<{ items: CmsNewsArticle[] }>(`/api/news/list.php${qs}`);
+  listPublicNews: async (category?: string) => {
+    try {
+      const qs = category && category !== 'All' ? `?category=${encodeURIComponent(category)}` : '';
+      return await requestJson<{ items: CmsNewsArticle[] }>(`/api/news/list.php${qs}`);
+    } catch {
+      // Fallback to static content when PHP API is unavailable
+      const items = getStaticNewsArticles(category);
+      return { items };
+    }
   },
 
   listAdminNews: (params?: { status?: string; category?: string; q?: string }) => {
@@ -289,10 +305,20 @@ export const cmsApi = {
     return requestJson<{ items: CmsNewsArticle[] }>(`/api/news/list.php?${query.toString()}`);
   },
 
-  getPublicArticle: (slug: string) =>
-    requestJson<{ article: CmsNewsArticle }>(
-      `/api/news/article.php?slug=${encodeURIComponent(slug)}`,
-    ),
+  getPublicArticle: async (slug: string) => {
+    try {
+      return await requestJson<{ article: CmsNewsArticle }>(
+        `/api/news/article.php?slug=${encodeURIComponent(slug)}`,
+      );
+    } catch {
+      // Fallback to static content
+      const article = getStaticNewsArticleBySlug(slug);
+      if (article) {
+        return { article };
+      }
+      throw new ApiError('Article not found.', 404);
+    }
+  },
 
   createNewsArticle: (formData: FormData) =>
     requestJson<{ article: CmsNewsArticle }>('/api/news/create.php', {
@@ -319,8 +345,15 @@ export const cmsApi = {
     }),
 
   // Announcements
-  listPublicAnnouncements: () =>
-    requestJson<{ items: CmsAnnouncement[] }>('/api/announcements/list.php'),
+  listPublicAnnouncements: async () => {
+    try {
+      return await requestJson<{ items: CmsAnnouncement[] }>('/api/announcements/list.php');
+    } catch {
+      // Fallback to static content
+      const items = getStaticAnnouncements();
+      return { items };
+    }
+  },
 
   listAdminAnnouncements: (params?: { status?: string; priority?: string }) => {
     const query = new URLSearchParams({ scope: 'admin' });
@@ -371,10 +404,16 @@ export const cmsApi = {
     }),
 
   // Events
-  listPublicEvents: () =>
-    requestJson<{ upcoming: CmsEvent[]; past: CmsEvent[]; items: CmsEvent[] }>(
-      '/api/events/list.php',
-    ),
+  listPublicEvents: async () => {
+    try {
+      return await requestJson<{ upcoming: CmsEvent[]; past: CmsEvent[]; items: CmsEvent[] }>(
+        '/api/events/list.php',
+      );
+    } catch {
+      // Fallback to static content
+      return getStaticEvents();
+    }
+  },
 
   listAdminEvents: (status?: string) => {
     const query = new URLSearchParams({ scope: 'admin' });

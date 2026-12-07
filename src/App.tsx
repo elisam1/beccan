@@ -3,7 +3,6 @@ import { SiteLayout } from './components/layout/SiteLayout';
 import { ScrollToTop } from './components/navigation/ScrollToTop';
 import { AboutPage } from './pages/AboutPage';
 import { AcademicsPage } from './pages/AcademicsPage';
-import { AdminPage } from './pages/AdminPage';
 import { AdmissionsPage } from './pages/AdmissionsPage';
 import { ContactPage } from './pages/ContactPage';
 import { FacilitiesPage } from './pages/FacilitiesPage';
@@ -18,7 +17,6 @@ export default function App() {
     <BrowserRouter>
       <ScrollToTop />
       <Routes>
-        <Route path="/admin/*" element={<AdminPage />} />
         <Route
           path="*"
           element={
